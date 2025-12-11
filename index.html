@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stimulus Relief Survey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        body {
+            /* Changed font to Inter as per standard instructions, kept styling similar to user's input */
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1d4ed8, #059669, #3b82f6); /* Blue/Green governmental theme */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            animation: bgShift 8s infinite alternate;
+        }
+
+        @keyframes bgShift {
+            from { background-position: left; }
+            to { background-position: right; }
+        }
+
+        .btn {
+            transition: .15s ease-in-out;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .fade-in {
+            animation: fade .6s ease-in-out;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="box" class="max-w-lg w-full bg-white rounded-3xl shadow-2xl p-8 text-center border-t-8 border-blue-600 fade-in">
+
+    <!-- CPA Offer Name Display -->
+    <p class="text-sm font-semibold text-blue-500 mb-1">CPA Offer: Stimulus Relief & Benefits</p>
+
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-4">
+        Quick Eligibility Check
+    </h1>
+
+    <p id="subtitle" class="text-gray-600 mb-6 text-lg font-medium">
+        Answer 3 quick questions about **Stimulus Relief & Benefits** to check eligibility 🔓
+    </p>
+
+    <p id="question" class="text-2xl font-bold text-gray-800 mb-8 fade-in"></p>
+
+    <div id="buttons" class="space-y-4">
+        <!-- Buttons are styled for a clear, trustworthy action -->
+        <button onclick="answer(true)" class="btn w-full py-4 rounded-xl text-xl text-white font-semibold bg-blue-600 shadow-lg hover:bg-blue-700">Yes</button>
+        <button onclick="answer(false)" class="btn w-full py-4 rounded-xl text-xl text-white font-semibold bg-gray-500 shadow-lg hover:bg-gray-600">No</button>
+    </div>
+
+    <div class="mt-6">
+        <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+            <div id="progress" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p class="text-sm mt-2 font-semibold text-gray-500">Question <span id="step">1</span> of 3</p>
+    </div>
+
+    <!-- Processing -->
+    <div id="loading" class="hidden mt-6 fade-in">
+        <svg class="animate-spin h-12 w-12 text-blue-600 mx-auto mb-3" viewBox="0 0 24 24">
+            <circle class="opacity-30" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path fill="currentColor" d="M4 12A8 8 0 0112 4V0C5.37 0 0 5.37 0 12h4z"></path>
+        </svg>
+        <p class="font-semibold text-gray-700 text-lg">Analyzing eligibility...</p>
+    </div>
+
+    <!-- Final Screen -->
+    <div id="final" class="hidden fade-in mt-8">
+        <h2 class="text-3xl font-bold text-blue-600 mb-2">✅ Eligibility Confirmed!</h2>
+        <p class="text-lg text-gray-600 mb-6">You qualify for the **Stimulus Relief & Benefits** program.</p>
+
+        <a id="claimBtn"
+            href="#"
+            target="_blank"
+            class="block w-full py-5 text-2xl uppercase rounded-xl text-white font-bold shadow-xl btn"
+            style="background: linear-gradient(90deg, #10b981, #059669); box-shadow: 0px 8px 20px rgba(16,185,129,.5);">
+            Click Here to Apply Now
+        </a>
+
+        <p class="text-xs text-gray-400 mt-3">Your eligibility is secured — tap to proceed to the official application.</p>
+    </div>
+
+</div>
+
+<script>
+    // IMPORTANT: Please replace {replace_it} with your actual tracking IDs before using this link!
+    const CPA_LINK = "https://peersadsinc11070342.o18.click/c?o=21753776&m=5620&a=713023&aff_click_id={replace_it}&sub_aff_id={replace_it}"; 
+
+    // Questions customized for Stimulus/Financial Relief offers
+    const questions = [
+        "Are you a U.S. resident or citizen?",
+        "Are you currently seeking financial assistance or relief programs?",
+        "Has your household income been impacted in the last 12 months?"
+    ];
+
+    let step = 0;
+
+    function loadQuestion() {
+        // Apply a brief fade-out/fade-in effect for smooth transition
+        const qElement = document.getElementById("question");
+        qElement.classList.add("opacity-0");
+        
+        setTimeout(() => {
+            qElement.innerText = questions[step];
+            document.getElementById("step").innerText = step + 1;
+            document.getElementById("progress").style.width = ((step + 1) / questions.length) * 100 + "%";
+            qElement.classList.remove("opacity-0");
+        }, 300); // Wait for half of the fade animation
+    }
+
+    function answer(choice) {
+        step++;
+        if (step < questions.length) {
+            loadQuestion();
+        } else {
+            // End of survey logic
+            document.getElementById("buttons").classList.add("hidden");
+            document.getElementById("loading").classList.remove("hidden");
+            document.getElementById("progress").style.width = "100%";
+
+            setTimeout(() => {
+                // Hide unnecessary elements and show final screen
+                document.getElementById("loading").classList.add("hidden");
+                document.getElementById("final").classList.remove("hidden");
+                
+                // Set the affiliate link here
+                document.getElementById("claimBtn").href = CPA_LINK;
+                
+                document.getElementById("subtitle").innerText = "Result Ready ✔";
+                // Hide the question text container on the final screen
+                document.getElementById("question").classList.add("hidden");
+            }, 2500);
+        }
+    }
+
+    // Initial load
+    loadQuestion();
+</script>
+
+</body>
+</html>
